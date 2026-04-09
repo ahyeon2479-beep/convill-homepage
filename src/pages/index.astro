@@ -1,0 +1,638 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaStrip from '../components/CtaStrip.astro';
+---
+
+<BaseLayout title="컨빌디자인 — 성도가 머물고 싶은 공간, 청년이 찾아오는 교회" currentPage="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-inner">
+      <span class="eyebrow">CONVILL · CHURCH INTERIOR</span>
+      <h1>성도가 머물고 싶은 공간,<br>청년이 찾아오는 교회</h1>
+      <p class="lead">10년간 350개 공간을 디자인한 컨빌이,<br>이제 교회만을 위한 인테리어를 시작합니다.</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-gold">무료 상담 신청 →</a>
+        <a href="/portfolio" class="btn btn-outline">포트폴리오 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="num">01<small class="why">Why we started<br>designing churches</small></div>
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=700&q=80" alt="대표 박진하" />
+        <div class="badge">
+          <p>"오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅끝까지 증인되리라" <em>(사도행전 1:8)</em><br><br>교회는 이 부르심이 시작되는 자리입니다. 성도님들이 이곳에서 새로받고, 다시 세상으로 돌아가실 수 있도록 — 컨빌은 그 사명으로 짓겠습니다.</p>
+          <div class="badge-sign">— 대표 박진하 <em>(Jinha Park)</em></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow-row">✦ OUR STORY</div>
+        <h2>인테리어 회사가 아니라,<br>교회를 섬기는 한 사람으로<br>시작하였습니다.</h2>
+        <p>10년 넘게 상업 공간을 디자인하면서 350개가 넘는 현장을 다녔습니다. 그러던 어느 날, 한 교회 리모델링 의뢰를 받았습니다.</p>
+        <p>한 푼 두 푼 모으신 헌금으로 마련된 공사 예산. 평생을 교회와 함께 걸어오신 나이 드신 성도님들께 앞으로는 더 좋은 공간을 내어드리고 싶다는 목사님의 말씀, 새롭게 찾아오시는 새가족들께도 공간을 통해 더 큰 위로와 따뜻함이 전해지길 바라는 마음.</p>
+        <p>그 말씀들이 저를 움직였습니다.<br>그날 결심하였습니다.</p>
+        <p class="highlight-line">교회 공간만큼은, 사명으로 짓겠다고.</p>
+        <p>정직한 견적으로 시작합니다. 예배당에 들어선 성도님이 "아, 좋다"라고 한마디 하실 때까지 끝까지 마무리하겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 FEATURE CARDS -->
+  <section class="features">
+    <div class="container features-grid">
+      <div class="f-card reveal">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+        </div>
+        <h3>성도님의 헌금을<br>귀하게 씁니다</h3>
+        <p>자재 단가부터 공정 비용, 마진까지 모두 공개합니다. 비싸지 않은 성도님께 밝혀진 투명한 견적을 약속드립니다.</p>
+      </div>
+      <div class="f-card dark reveal">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>우리 교회만의<br>이야기를 설계합니다</h3>
+        <p>같은 예배당은 하나도 없습니다. 목회 철학과 교회가 걸어온 길을 공간 안에 자연스럽게 빚어내는 단 하나의 설계를 약속드립니다.</p>
+      </div>
+      <div class="f-card reveal">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>350개 이상의 현장이<br>만든 확신</h3>
+        <p>10년 동안 350개 이상의 교회·상업 공간을 채워져 있습니다. 신축부터 오래된 예배당 리모델링까지, 경험이 만든 자신감을 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PREVIEW -->
+  <section class="portfolio reveal" id="portfolio">
+    <div class="container">
+      <SectionHead
+        eyebrow="✦ PORTFOLIO"
+        title="컨빌이 함께한 교회 공간들"
+        description="지난 10년간 컨빌이 직접 디자인하고 시공한 교회 프로젝트들입니다.<br>본당부터 청년부 라운지, 사역실 사무실까지 모든 공간을 함께 만들어 왔습니다."
+      />
+      <div class="pf-grid">
+        <a href="/portfolio/busan-worship" class="pf-card pf-1">
+          <div class="img-wrap"><div class="pf-img"><span class="pf-num">01</span></div></div>
+          <div class="meta"><span class="tag">WORSHIP HALL · 2024</span><span class="arrow">↗</span></div>
+          <h3>빛이 머무는 본당,<br>새로운 예배의 시작</h3>
+          <div class="desc">30년 된 본당을 자연광 중심으로 재구성한 프로젝트. 1,200석 규모의 모든 자리에서 동일한 예배 경험을 드릴 수 있도록 하였습니다.</div>
+          <div class="pf-foot"><span>부산 ○○교회</span><span>본당 리모델링 · 380평</span></div>
+        </a>
+        <a href="/portfolio/gwangju-chapel" class="pf-card pf-2">
+          <div class="img-wrap"><div class="pf-img"><span class="pf-num">02</span></div></div>
+          <div class="meta"><span class="tag">CHAPEL · 2024</span><span class="arrow">↗</span></div>
+          <h3>작은 성전,<br>깊은 묵상의 공간</h3>
+          <div class="desc">평일 새벽기도와 소그룹 모임을 위한 채플 신축. 한정된 예산으로도 깊이 있는 예배 공간을 완성하였습니다.</div>
+          <div class="pf-foot"><span>광주 ○○교회</span><span>채플 신축 · 80평</span></div>
+        </a>
+        <a href="/portfolio/seoul-youth" class="pf-card pf-3">
+          <div class="img-wrap"><div class="pf-img"><span class="pf-num">03</span></div></div>
+          <div class="meta"><span class="tag">YOUTH LOUNGE · 2023</span><span class="arrow">↗</span></div>
+          <h3>청년이 머물고,<br>다시 찾아오는 라운지</h3>
+          <div class="desc">청년부 전용 카페·라운지·미디어룸을 한 공간에 통합. 리모델링 후 청년부 출석률이 1.8배 증가하였습니다.</div>
+          <div class="pf-foot"><span>서울 ○○교회</span><span>청년부 라운지 · 120평</span></div>
+        </a>
+        <a href="/portfolio/busan-office" class="pf-card pf-4">
+          <div class="img-wrap"><div class="pf-img"><span class="pf-num">04</span></div></div>
+          <div class="meta"><span class="tag">OFFICE · 2024</span><span class="arrow">↗</span></div>
+          <h3>사역의 흐름을 담는<br>사무 공간</h3>
+          <div class="desc">담임 목사실, 부교역자실, 사역회의실, 상담실. 사역의 동선과 성도 방문 흐름을 분리 설계하여 작은 공간 안에서도 효율적인 사역이 가능하도록 하였습니다.</div>
+          <div class="pf-foot"><span>부산 ○○교회</span><span>사역실 사무실 · 95평</span></div>
+        </a>
+      </div>
+      <div class="pf-cta-row">
+        <a href="/portfolio" class="pf-more">전체 포트폴리오 보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP / WHY CONVILL -->
+  <section class="deep">
+    <div class="container">
+      <div class="deep-grid">
+        <div>
+          <div class="eyebrow-row deep-eyebrow">✦ WHY CONVILL</div>
+          <h2>설명이 어려운 일은,<br>보여드리는 게 빠릅니다.</h2>
+          <p>교회 리모델링은 성도들을 설득하는 일입니다. 인테리어 예산 승인이 얼마나 어려운 과정인지 압니다. 컨빌은 장로님들과 성도님들이 한눈에 이해하고 감동할 수 있는 고퀄리티 시각 자료와 근거 있는 제안서를 통해 교회의 원활한 의사결정을 돕습니다.</p>
+        </div>
+        <div class="collage">
+          <div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div>
+        </div>
+      </div>
+      <div class="deep-features-row">
+        <div class="dfr-item reveal">
+          <div class="dfr-tag">01 · VISUALIZATION</div>
+          <h4>3D 렌더링 + 가상 투어</h4>
+          <p>시공 전에 사진처럼 미리 보여드려, 장로님과 성도님이 변화될 공간을 한 장면으로 이해하실 수 있습니다.</p>
+        </div>
+        <div class="dfr-item reveal">
+          <div class="dfr-tag">02 · COMPARISON</div>
+          <h4>Before &amp; After 비교 자료</h4>
+          <p>낡은 현재 공간과 새로 바뀔 공간을 나란히 보여드려, 리모델링의 필요성과 가치를 한눈에 전달합니다.</p>
+        </div>
+        <div class="dfr-item reveal">
+          <div class="dfr-tag">03 · DECISION</div>
+          <h4>비전 발표 PPT + 견적 비교표</h4>
+          <p>비전·전직회용 발표 자료와 항목별 견적 비교표까지 무상으로 준비해, 의사결정이 매끄럽게 진행되도록 돕습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="videos reveal">
+    <div class="container">
+      <SectionHead
+        eyebrow="✦ REAL VOICES"
+        title="350개의 공간 경험, 이제 교회에 옮깁니다."
+        description="교회 목사님들이 직접 증명한 후기!"
+      />
+      <div class="v-grid">
+        <a href="/sns/youtube" class="v-card v1">
+          <div class="v-thumb">
+            <div class="play">▶</div>
+            <div class="label"><em>BEFORE / AFTER</em>목사님의<br>반전 인테리어 비법!</div>
+            <div class="duration">11:29</div>
+          </div>
+          <div class="v-tag">CHURCH RENEWAL</div>
+          <h3>교회도 이제 브랜딩이 필요합니다!</h3>
+          <p>예배의 본질을 바꾸는 디자인의 힘</p>
+        </a>
+        <a href="/sns/youtube" class="v-card v2">
+          <div class="v-thumb">
+            <div class="play">▶</div>
+            <div class="label"><em>5천만원 절약 대성공!</em>30년된 교회의<br>놀라운 변신</div>
+            <div class="duration">7:35</div>
+          </div>
+          <div class="v-tag">COMMUNITY SPACE</div>
+          <h3>시관주 교회 목사님이 직접 보여주신 사례</h3>
+          <p>정직한 견적과 합리적 시공으로 30년 노후 교회를 다시 열린 이야기</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE PATHS / SERVICE -->
+  <section class="paths" id="paths">
+    <div class="container">
+      <SectionHead
+        eyebrow="✦ THREE PATHS"
+        title="교회를 위한 세 가지 길"
+        description="예산과 상황에 맞춰, 우리 교회에 꼭 맞는 길을 제안드립니다."
+      />
+      <div class="three-grid">
+        <!-- Path 1 -->
+        <article class="tp-card reveal">
+          <div class="tp-header">
+            <div class="tp-meta"><span class="tp-num">✦ 01 / 서비스</span><span class="tp-tag tag-amber">합리적 예산</span></div>
+            <h3 class="tp-title">반셀프 인테리어 패키지</h3>
+            <p class="tp-sub">설계는 전문가에게, 시공은 직접</p>
+          </div>
+          <div class="tp-body">
+            <p class="tp-desc">예산이 빠듯하지만, 전문가의 디자인과 정확한 도면은 꼭 필요한 교회를 위한 패키지입니다. 컨빌이 설계까지 책임지고, 시공은 교회에서 직접 진행합니다.</p>
+            <ul class="tp-list">
+              <li><span class="ck ck-amber">✓</span><span>3D 디자인 시각화 제공</span></li>
+              <li><span class="ck ck-amber">✓</span><span>도면 제공 (평면도 + 천장도)</span></li>
+              <li><span class="ck ck-amber">✓</span><span>마감재 리스트 제공</span></li>
+              <li><span class="ck ck-amber">✓</span><span>자재 발주처 가이드</span></li>
+              <li><span class="ck ck-amber">✓</span><span>시공 단계별 도면 해설</span></li>
+              <li class="note"><span class="ck">·</span><span>현장 출장비 별도 산정</span></li>
+            </ul>
+          </div>
+          <div class="tp-foot"><a href="#cta" class="tp-btn btn-amber">반셀프 패키지 신청하기 →</a></div>
+        </article>
+
+        <!-- Path 2 (Featured) -->
+        <article class="tp-card featured reveal">
+          <span class="featured-badge">대표 서비스</span>
+          <div class="tp-header">
+            <div class="tp-meta"><span class="tp-num">✦ 02 / 서비스</span><span class="tp-tag tag-navy">디자인 + 시공</span></div>
+            <h3 class="tp-title">시공까지 한 번에</h3>
+            <p class="tp-sub">교회 인테리어 디자인 &amp; 시공</p>
+          </div>
+          <div class="tp-body">
+            <p class="tp-desc">예배당부터 교육관, 카페형 공간까지 — 컨셉 기획부터 3D 시각화, 시공, 사후 관리까지 컨빌이 한 번에 책임집니다.</p>
+            <ul class="tp-list">
+              <li><span class="ck ck-navy">✓</span><span>현장 진단 &amp; 컨셉 기획 (사역 방향 인터뷰 포함)</span></li>
+              <li><span class="ck ck-navy">✓</span><span>맞춤형 평면도 &amp; 3D 렌더링 시각화</span></li>
+              <li><span class="ck ck-navy">✓</span><span>비전 승인용 PPT 제작을 무상 제공</span></li>
+              <li><span class="ck ck-navy">✓</span><span>예배 일정을 고려한 공정 설계 &amp; 시공 관리</span></li>
+              <li><span class="ck ck-navy">✓</span><span>컨빌 직영팀 책임 시공</span></li>
+              <li><span class="ck ck-navy">✓</span><span>1년 무상 A/S + 6개월 이후 1회 무상 점검</span></li>
+              <li><span class="ck ck-navy">✓</span><span>하자이행보증증권 발급</span></li>
+              <li><span class="ck ck-navy">✓</span><span>자재별 보증서 통합 전달</span></li>
+            </ul>
+          </div>
+          <div class="tp-foot"><a href="#cta" class="tp-btn btn-navy">인테리어 상담 신청하기 →</a></div>
+        </article>
+
+        <!-- Path 3 -->
+        <article class="tp-card reveal">
+          <div class="tp-header">
+            <div class="tp-meta"><span class="tp-num">✦ 03 / 서비스</span><span class="tp-tag tag-teal">브랜드 정체성</span></div>
+            <h3 class="tp-title">교회 브랜딩 패키지</h3>
+            <p class="tp-sub">우리 교회만의 정체성과 공동체</p>
+          </div>
+          <div class="tp-body">
+            <p class="tp-desc">성도님들이 "우리 교회 사람"이라는 소속감을 느끼게 하는 일. 그것이 교회 브랜딩입니다. 우리 교회만의 로고와 디자인 언어로 결속감과 공동체 의식을 만들어 드립니다.</p>
+            <div class="tp-tier">
+              <div class="tp-tier-head"><div class="tp-tier-label">TYPE A · 단건 패키지</div><span class="tp-tier-meta">1회 결제</span></div>
+              <ul class="tp-tier-list">
+                <li>✦ 우리 교회 전용 로고 디자인 제안</li>
+                <li>✦ 주보 디자인 템플릿 1종 제작</li>
+                <li>✦ 현수막 디자인 1종 제작</li>
+              </ul>
+            </div>
+            <div class="tp-tier sub">
+              <div class="tp-tier-head"><div class="tp-tier-label">TYPE B · 정기 구독시스템</div><span class="tp-tier-meta">월 단위</span></div>
+              <ul class="tp-tier-list">
+                <li>✦ 매달 교회 이벤트별 주보 디자인 제작</li>
+                <li>✦ 부활절·감사절·성탄절 등 현수막 디자인</li>
+                <li>✦ 현수막 직접 출력 + 행사 1주일 전 배송</li>
+                <li>✦ 무상 수정 2회 포함 · 1년 단위 약정</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tp-foot"><a href="#cta" class="tp-btn btn-teal">브랜딩 상담 신청하기 →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow-row">✦ OUR PROCESS</div>
+        <h2>처음이셔도 괜찮습니다.<br>친절히 한 걸음씩 함께 걷겠습니다.</h2>
+        <p class="sub">5단계로 완성되는 우리 교회 — 시작부터 브랜드까지, 컨빌이 함께합니다.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-top"><div class="step-number">01</div></div>
+          <div class="step-divider"></div>
+          <h4>무료 상담</h4>
+          <p>전화 · 카톡 · 구글폼을 통해 우리 교회의 상황을 편하게 말씀해 주세요.</p>
+          <span class="step-meta">약 5분</span>
+        </article>
+        <article class="step reveal">
+          <div class="step-top"><div class="step-number">02</div></div>
+          <div class="step-divider"></div>
+          <h4>현장 출장 <span class="sub-note">(필요시)</span></h4>
+          <p>대표가 직접 방문하여 실측 및 공간 · 동선 · 현장 상황을 파악하고 상담을 진행합니다.</p>
+          <span class="step-meta">대표 직접 방문</span>
+        </article>
+        <article class="step reveal">
+          <div class="step-top"><div class="step-number">03</div></div>
+          <div class="step-divider"></div>
+          <h4>컨셉 제안</h4>
+          <p>교회의 요청사항과 주어진 예산에 맞춰 역설계방식으로 디자인 방향을 잡아드리고, 3D 시안 · 도면 · 마감재 리스트 · 견적서를 함께 제공드립니다.</p>
+          <span class="step-meta">예산 맞춤 역설계</span>
+        </article>
+        <article class="step reveal">
+          <div class="step-top"><div class="step-number">04</div></div>
+          <div class="step-divider"></div>
+          <h4>시공 진행</h4>
+          <p>약속한 일정대로, 약속한 품질로 진행합니다. 컨빌프로 어플리케이션을 통해 현장 진행 상황을 실시간으로 공유받으실 수 있습니다.</p>
+          <span class="step-meta">컨빌프로 앱 실시간 공유</span>
+        </article>
+        <article class="step reveal">
+          <div class="step-top"><div class="step-number">05</div></div>
+          <div class="step-divider"></div>
+          <h4>교회 브랜딩 관리</h4>
+          <p>부활절 · 성탄절 · 추수감사 · 야외예배 등 시기마다 어울리는 현수막을 디자인해 드리고, 우리 교회만의 로고 제작까지 — 교회의 브랜드를 함께 가꾸어 갑니다.</p>
+          <span class="step-meta">시기별 디자인 제공</span>
+        </article>
+      </div>
+      <div class="process-cta">
+        <p>여기까지 읽으셨다면, 이미 <em>첫 걸음</em>을 떼신 겁니다.</p>
+        <a href="#cta">무료 상담 신청하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <SectionHead eyebrow="✦ FAQ" title="궁금한 것들을 미리 답해드립니다" />
+      <div class="faq-list">
+        <details open>
+          <summary>예산이 많지 않은 작은 교회도 가능한가요?</summary>
+          <p>가능합니다. 컨빌의 '디자인 + 반셀프 도면' 옵션은 바로 이런 교회를 위해 만든 서비스입니다. 도면과 자재 리스트를 드리면 성도님들의 봉사로 시공하실 수 있고, 컨빌이 원격으로 함께 점검합니다.</p>
+        </details>
+        <details>
+          <summary>부산 외 지역도 가능한가요?</summary>
+          <p>네, 가능합니다. 특히 광주·전남 지역은 별도 거점을 운영하고 있어 신속한 대응이 가능합니다. 그 외 지역도 사전 협의로 진행하고 있습니다.</p>
+        </details>
+        <details>
+          <summary>공사 중에도 주일 예배가 가능한가요?</summary>
+          <p>가능합니다. 컨빌은 예배 일정을 최우선으로 고려해 공정을 설계합니다. 부분 공사·야간 공사·임시 공간 이전 등 교회의 사역이 멈추지 않도록 함께 계획합니다.</p>
+        </details>
+        <details>
+          <summary>견적은 어떻게 산정되나요?</summary>
+          <p>현장 방문 후, 공간 면적·자재 등급·시공 범위에 따라 투명하게 산정해 드립니다. 숨겨진 비용 없이 항목별로 정리한 견적서를 제공합니다.</p>
+        </details>
+        <details>
+          <summary>비전 통과를 위한 발표 자료도 만들어 주시나요?</summary>
+          <p>네, 컨빌의 가장 큰 차별점 중 하나입니다. 디자인 시안과 함께 비전·전직회용 발표 PPT를 무상으로 제공해 드립니다.</p>
+        </details>
+        <details>
+          <summary>인테리어 외 브랜딩(로고·주보·현수막)만 의뢰할 수도 있나요?</summary>
+          <p>가능합니다. 컨빌의 '교회 브랜딩 패키지'는 인테리어와 별도로 운영됩니다. 한 번에 끝나는 단건 패키지와 매달 새로운 디자인을 받아보시는 정기 구독시스템 중 선택하실 수 있습니다. 정기 구독은 현수막 출력과 배송까지 포함됩니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-left">
+          <div class="cta-eyebrow">✦ CONTACT</div>
+          <h2>우리 교회 공간,<br>어디서부터 시작해야 할지<br>모르시겠나요?</h2>
+          <p>10년의 현장 경험과 350개 이상의 사례로<br>첫 진단부터 함께 시작합니다.</p>
+          <div class="cta-quote">
+            "좋은 공간은 좋은 사역을 만듭니다."
+            <span>— 박진하 대표</span>
+          </div>
+        </div>
+        <div class="cta-right">
+          <div class="cta-r-label">✦ 상담 신청</div>
+          <h3 class="cta-r-title">5초면 충분합니다</h3>
+          <p class="cta-r-desc">간단한 교회 정보만 남겨주시면, 24시간 이내에 박진하 대표가 직접 연락드립니다. 부담 없이 시작해 보세요.</p>
+          <div class="cta-steps">
+            <div class="cta-step"><span class="cta-step-num">1</span><p class="cta-step-text"><strong>구글폼 작성</strong> <span>· 약 5초</span></p></div>
+            <div class="cta-step"><span class="cta-step-num">2</span><p class="cta-step-text"><strong>24시간 이내 전화드립니다</strong></p></div>
+          </div>
+          <a href="https://zrr.kr/BEsbko" target="_blank" rel="noopener" class="cta-primary-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 12l2 2 4-4"/></svg>
+            5초 문의 바로가기
+          </a>
+          <div class="cta-divider"><span>또는 바로 연락</span></div>
+          <div class="cta-alts">
+            <a href="tel:01072048009" class="cta-alt-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              전화로 문의
+            </a>
+            <a href="https://pf.kakao.com/_PYdxin/chat" target="_blank" rel="noopener" class="cta-alt-btn kakao">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.48 2 10.8c0 2.78 1.86 5.22 4.66 6.6l-1.18 4.32c-.1.36.31.65.62.45l5.16-3.42c.24.02.48.05.74.05 5.52 0 10-3.48 10-7.8C22 6.48 17.52 3 12 3z"/></svg>
+              카카오톡 상담
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* === HERO === */
+  .hero {
+    position: relative; height: 78vh; min-height: 560px; max-height: 760px;
+    background: #0a0a0a; overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 100%),
+      url('https://images.unsplash.com/photo-1519491050282-7d19e3c082ed?w=1800&q=80') center/cover no-repeat;
+    filter: saturate(.85);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1180px; margin: 0 auto; height: 100%;
+    padding: 0 32px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero .eyebrow {
+    display: inline-block; color: var(--gold);
+    font-size: 11px; letter-spacing: .4em;
+    border: 1px solid rgba(210,161,74,.5);
+    padding: 7px 16px; margin-bottom: 24px;
+    width: fit-content; font-weight: 500;
+  }
+  .hero h1 {
+    font-family: "Noto Serif KR", serif; color: #fff;
+    font-size: clamp(28px,4.2vw,52px); font-weight: 600;
+    line-height: 1.35; margin: 0 0 22px; letter-spacing: -.01em;
+    text-shadow: 0 2px 30px rgba(0,0,0,.4);
+  }
+  .hero p.lead {
+    color: rgba(255,255,255,.82); max-width: 520px; font-size: 15px; margin: 0 0 36px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* === ABOUT === */
+  .about { position: relative; }
+  .about-grid { display: grid; grid-template-columns: 90px 1.05fr 1fr; gap: 60px; align-items: start; }
+  .num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 56px; color: var(--ink); line-height: 1; }
+  .num small { display: block; font-family: "Noto Sans KR", sans-serif; font-style: normal; font-size: 10px; letter-spacing: .3em; color: var(--muted); margin-top: 14px; }
+  .num small.why { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; letter-spacing: .02em; color: var(--muted); text-transform: none; line-height: 1.5; margin-top: 18px; }
+  .about-photo { position: relative; }
+  .about-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 22px 50px -20px rgba(20,40,68,.35); }
+  .about-photo .badge { position: absolute; right: -18px; bottom: 24px; background: var(--navy); color: #fff; padding: 22px 24px; max-width: 300px; font-size: 12px; line-height: 1.65; }
+  .about-photo .badge p { margin: 0 0 12px; color: rgba(255,255,255,.88); font-size: 11.5px; line-height: 1.7; }
+  .about-photo .badge p em { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--gold); font-size: 11px; }
+  .about-photo .badge-sign { color: var(--gold); font-size: 12px; font-family: "Noto Serif KR", serif; font-weight: 600; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); }
+  .about-photo .badge-sign em { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; opacity: .75; }
+  .about-text .eyebrow-row { color: var(--orange); font-size: 12px; letter-spacing: .15em; margin-bottom: 18px; font-weight: 600; }
+  .about-text h2 { font-family: "Noto Serif KR", serif; font-size: 32px; font-weight: 600; line-height: 1.45; margin: 0 0 30px; color: var(--ink); }
+  .about-text p { color: var(--ink-2); margin: 0 0 16px; font-size: 14px; line-height: 1.85; }
+  .about-text p.highlight-line { color: var(--gold-2); font-family: "Noto Serif KR", serif; font-weight: 600; font-size: 15px; border-bottom: 1px solid var(--gold-2); padding-bottom: 6px; display: inline-block; margin: 8px 0 20px; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } .num { font-size: 42px; } }
+
+  /* === FEATURES === */
+  .features { padding: 0 0 110px; }
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .f-card { background: #fff; padding: 38px 30px; border-radius: 3px; box-shadow: 0 18px 40px -25px rgba(20,40,68,.25); text-align: left; }
+  .f-card .ico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(210,161,74,.15); color: var(--gold-2); margin-bottom: 24px; font-size: 18px; }
+  .f-card h3 { font-family: "Noto Serif KR", serif; font-size: 17px; margin: 0 0 12px; font-weight: 600; line-height: 1.45; }
+  .f-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.7; }
+  .f-card.dark { background: var(--navy); color: #fff; }
+  .f-card.dark .ico { background: rgba(210,161,74,.18); color: var(--gold); }
+  .f-card.dark p { color: rgba(255,255,255,.72); }
+  @media (max-width: 860px) { .features-grid { grid-template-columns: 1fr; } }
+
+  /* === PORTFOLIO PREVIEW === */
+  .portfolio { padding: 110px 0; background: var(--bg-2); }
+  .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .pf-card { background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(20,40,68,.3); transition: transform .35s ease, box-shadow .35s ease; display: block; }
+  .pf-card:hover { transform: translateY(-6px); box-shadow: 0 30px 55px -25px rgba(20,40,68,.4); }
+  .pf-card:hover .pf-img { transform: scale(1.04); }
+  .pf-card .meta { padding: 24px 28px 8px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .pf-card .tag { font-size: 10px; letter-spacing: .22em; color: var(--gold-2); font-weight: 600; }
+  .pf-card h3 { font-family: "Noto Serif KR", serif; font-size: 20px; font-weight: 600; margin: 6px 0 12px; padding: 0 28px; line-height: 1.45; }
+  .pf-card .desc { padding: 0 28px 20px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+  .pf-card .pf-foot { display: flex; justify-content: space-between; padding: 16px 28px 22px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--ink-2); font-family: "Cormorant Garamond", serif; font-style: italic; letter-spacing: .03em; }
+  .pf-card .pf-foot span:first-child { color: var(--navy); font-weight: 600; }
+  .pf-card .img-wrap { overflow: hidden; position: relative; }
+  .pf-card .pf-img { height: 280px; background: #1a1a1a center/cover no-repeat; transition: transform .5s ease; position: relative; }
+  .pf-card .pf-num { position: absolute; left: 24px; top: 20px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 42px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.5); line-height: 1; font-weight: 500; z-index: 2; }
+  .pf-card .pf-img:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,.25) 100%); }
+  .pf-1 .pf-img { background-image: url('https://images.unsplash.com/photo-1519302959554-a75be0afc82a?w=1100&q=85'); }
+  .pf-2 .pf-img { background-image: url('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1100&q=85'); }
+  .pf-3 .pf-img { background-image: url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1100&q=85'); }
+  .pf-4 .pf-img { background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1100&q=85'); }
+  .pf-card .arrow { color: var(--muted); font-size: 14px; transition: transform .3s; }
+  .pf-card:hover .arrow { transform: translate(3px,-3px); color: var(--gold-2); }
+  .pf-cta-row { text-align: center; margin-top: 50px; }
+  .pf-more { display: inline-block; padding: 16px 36px; border: 1px solid var(--navy); color: var(--navy); font-size: 13px; letter-spacing: .1em; font-weight: 500; transition: all .25s ease; }
+  .pf-more:hover { background: var(--navy); color: #fff; }
+  @media (max-width: 780px) { .pf-grid { grid-template-columns: 1fr; } }
+
+  /* === DEEP === */
+  .deep { background: var(--navy); color: #fff; padding: 90px 0; margin: 0; }
+  .deep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .deep h2 { font-family: "Noto Serif KR", serif; font-size: 30px; font-weight: 600; line-height: 1.45; margin: 0 0 22px; }
+  .deep .deep-eyebrow { color: var(--orange); font-size: 11px; letter-spacing: .3em; margin-bottom: 14px; font-weight: 600; }
+  .deep p { color: rgba(255,255,255,.72); font-size: 14px; max-width: 480px; margin: 0; }
+  .deep-features-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 70px; padding-top: 60px; border-top: 1px solid rgba(255,255,255,.12); }
+  .dfr-item { position: relative; }
+  .dfr-tag { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 12px; letter-spacing: .12em; color: var(--gold); margin-bottom: 16px; }
+  .dfr-item h4 { font-family: "Noto Serif KR", serif; font-size: 18px; font-weight: 600; color: #fff; margin: 0 0 14px; line-height: 1.45; }
+  .dfr-item p { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,.7); margin: 0; }
+  .collage { position: relative; height: 380px; }
+  .collage div { position: absolute; background: #000 center/cover no-repeat; box-shadow: 0 20px 40px -10px rgba(0,0,0,.5); }
+  .c1 { top: 0; left: 0; width: 55%; height: 55%; background-image: url('https://images.unsplash.com/photo-1583524505974-6facd53f4597?w=600&q=80'); }
+  .c2 { top: 0; right: 0; width: 42%; height: 38%; background-image: url('https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=600&q=80'); transform: rotate(2deg); }
+  .c3 { bottom: 0; left: 8%; width: 38%; height: 42%; background: #f4ebd6; padding: 14px; font-family: "Cormorant Garamond", serif; color: var(--ink); font-size: 11px; line-height: 1.5; transform: rotate(-3deg); }
+  .c3:before { content: "Floor Plan · 2024"; }
+  .c4 { bottom: 0; right: 0; width: 50%; height: 50%; background-image: url('https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&q=80'); }
+  @media (max-width: 860px) { .deep-grid { grid-template-columns: 1fr; } .collage { height: 340px; } .deep-features-row { grid-template-columns: 1fr; gap: 36px; margin-top: 50px; padding-top: 40px; } }
+
+  /* === VIDEOS === */
+  .videos { padding: 110px 0; }
+  .v-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 920px; margin: 0 auto; }
+  .v-card { display: block; }
+  .v-thumb { position: relative; aspect-ratio: 16/9; background: #000 center/cover no-repeat; box-shadow: 0 18px 40px -22px rgba(0,0,0,.4); }
+  .v1 .v-thumb { background-image: url('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=900&q=80'); }
+  .v2 .v-thumb { background-image: url('https://images.unsplash.com/photo-1507692049790-de58290a4334?w=900&q=80'); }
+  .v-thumb:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.55) 100%); }
+  .v-thumb .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; z-index: 2; font-size: 18px; color: var(--navy); }
+  .v-thumb .label { position: absolute; left: 18px; bottom: 14px; z-index: 2; color: #fff; font-family: "Noto Serif KR", serif; font-weight: 600; font-size: 18px; line-height: 1.35; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .v-thumb .label em { display: block; background: var(--gold); color: #1a1a1a; font-style: normal; font-size: 11px; letter-spacing: .12em; padding: 3px 10px; width: fit-content; margin-bottom: 8px; font-weight: 600; }
+  .v-thumb .duration { position: absolute; right: 14px; bottom: 14px; z-index: 2; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 2px; font-weight: 600; }
+  .v-tag { font-size: 10px; letter-spacing: .2em; color: var(--gold-2); margin-top: 18px; }
+  .v-card h3 { font-family: "Noto Serif KR", serif; font-size: 15px; margin: 6px 0 6px; font-weight: 600; }
+  .v-card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+  @media (max-width: 780px) { .v-grid { grid-template-columns: 1fr; } }
+
+  /* === THREE PATHS === */
+  .paths { padding: 110px 0; background: var(--bg); }
+  .three-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; align-items: stretch; }
+  .tp-card { background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 12px; display: flex; flex-direction: column; position: relative; transition: transform .3s ease, box-shadow .3s ease; }
+  .tp-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(20,40,68,.1); }
+  .tp-card.featured { border: 2px solid #185FA5; }
+  .featured-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 600; padding: 7px 18px; border-radius: 999px; background: #042C53; color: #fff; letter-spacing: .08em; white-space: nowrap; box-shadow: 0 4px 12px rgba(4,44,83,.25); }
+  .tp-header { padding: 28px 26px 22px; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .tp-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .tp-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 12px; letter-spacing: .08em; color: #999; }
+  .tp-tag { font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 6px; letter-spacing: .02em; }
+  .tag-amber { background: #FAEEDA; color: #633806; }
+  .tag-navy { background: #E6F1FB; color: #0C447C; }
+  .tag-teal { background: #E1F5EE; color: #04342C; }
+  .tp-title { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 500; color: var(--ink); margin: 0 0 6px; letter-spacing: -.01em; }
+  .tp-sub { font-size: 13px; color: var(--muted); margin: 0; }
+  .tp-body { padding: 22px 26px; flex: 1; }
+  .tp-desc { font-size: 13px; color: var(--muted); line-height: 1.85; margin: 0 0 20px; }
+  .tp-list { list-style: none; padding: 0; margin: 0; }
+  .tp-list li { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(0,0,0,.06); font-size: 13px; color: var(--ink); line-height: 1.55; }
+  .tp-list li:last-child { border-bottom: 0; }
+  .tp-list li.note { color: var(--muted); }
+  .ck { flex-shrink: 0; font-weight: 700; width: 14px; text-align: center; }
+  .ck-amber { color: #BA7517; }
+  .ck-navy { color: #185FA5; }
+  .tp-tier { border: 1px solid rgba(0,0,0,.06); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .tp-tier.sub { background: rgba(15,110,86,.05); }
+  .tp-tier-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .tp-tier-label { font-size: 13px; font-weight: 600; color: #0F6E56; letter-spacing: .02em; }
+  .tp-tier-meta { font-size: 11px; color: #999; white-space: nowrap; padding-top: 2px; }
+  .tp-tier-list { list-style: none; padding: 0; margin: 0; font-size: 12px; color: var(--muted); }
+  .tp-tier-list li { padding: 4px 0; line-height: 1.6; }
+  .tp-foot { padding: 0 26px 26px; }
+  .tp-btn { display: block; width: 100%; padding: 16px; border: 0; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #fff; text-align: center; cursor: pointer; letter-spacing: .01em; transition: opacity .2s ease, transform .15s ease; }
+  .tp-btn:hover { opacity: .9; color: #fff; }
+  .btn-amber { background: #BA7517; }
+  .btn-navy { background: #042C53; }
+  .btn-teal { background: #0F6E56; }
+  @media (max-width: 1000px) { .three-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 32px; } }
+
+  /* === PROCESS === */
+  .process { padding: 110px 0; background: var(--bg-2); }
+  .process .section-head h2 { font-family: "Noto Serif KR", serif; font-size: 30px; line-height: 1.45; }
+  .process .section-head { margin-bottom: 60px; text-align: center; }
+  .process .section-head .eyebrow-row { color: var(--orange); font-size: 11px; letter-spacing: .3em; margin-bottom: 14px; font-weight: 600; }
+  .process .section-head p.sub { color: var(--muted); font-size: 14px; margin-top: 16px; line-height: 1.8; }
+  .steps { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  .step { width: calc((100% - 40px) / 3); min-width: 280px; background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 14px; padding: 32px 28px 30px; position: relative; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .step::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold-2); transform: scaleY(0); transform-origin: top; transition: transform .4s ease; }
+  .step:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,.06); border-color: rgba(186,117,23,.25); }
+  .step:hover::before { transform: scaleY(1); }
+  .step-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 22px; }
+  .step .step-number { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 56px; font-weight: 500; color: var(--gold-2); line-height: .9; letter-spacing: -.02em; }
+  .step-divider { width: 32px; height: 1px; background: var(--gold-2); opacity: .5; margin-bottom: 14px; }
+  .step h4 { font-family: "Noto Serif KR", serif; font-size: 19px; font-weight: 600; margin: 0 0 12px; letter-spacing: -.01em; color: var(--ink); }
+  .step h4 .sub-note { font-size: 13px; color: #999; font-weight: 400; }
+  .step p { color: var(--muted); font-size: 13.5px; margin: 0; line-height: 1.8; }
+  .step-meta { display: inline-block; margin-top: 18px; padding: 6px 13px; background: rgba(210,161,74,.18); color: var(--gold-2); font-size: 11px; font-weight: 600; border-radius: 999px; letter-spacing: .02em; }
+  .process-cta { text-align: center; margin-top: 60px; padding: 44px 32px; background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 14px; }
+  .process-cta p { font-family: "Noto Serif KR", serif; font-size: 22px; color: var(--ink); margin: 0 0 24px; line-height: 1.5; }
+  .process-cta p em { font-style: normal; color: var(--gold-2); font-weight: 600; }
+  .process-cta a { display: inline-block; padding: 16px 38px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 600; border-radius: 8px; letter-spacing: .02em; transition: transform .2s ease, opacity .2s ease; }
+  .process-cta a:hover { opacity: .9; transform: translateY(-2px); }
+  @media (max-width: 960px) { .step { width: calc((100% - 20px) / 2); } }
+  @media (max-width: 640px) { .steps { gap: 16px; } .step { width: 100%; min-width: 0; padding: 28px 24px 26px; } .step .step-number { font-size: 46px; } .process-cta { padding: 32px 20px; } .process-cta p { font-size: 18px; } }
+
+  /* === FAQ === */
+  .faq { padding: 110px 0; }
+  .faq-list { max-width: 820px; margin: 0 auto; }
+  details { background: #fff; margin-bottom: 12px; padding: 22px 28px; border-radius: 2px; box-shadow: 0 8px 20px -16px rgba(0,0,0,.2); cursor: pointer; border: 1px solid var(--line); }
+  details summary { list-style: none; font-family: "Noto Serif KR", serif; font-size: 14.5px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:after { content: "+"; font-size: 20px; color: var(--gold-2); font-weight: 300; transition: transform .2s; }
+  details[open] summary:after { content: "−"; }
+  details p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  /* === CTA SECTION === */
+  .cta-section { padding: 110px 0 90px; }
+  .cta-card { display: grid; grid-template-columns: 5fr 7fr; max-width: 1000px; margin: 0 auto; box-shadow: 0 30px 60px -30px rgba(20,40,68,.45); border-radius: 3px; overflow: hidden; }
+  .cta-left { background: var(--navy); color: #fff; padding: 48px 40px; }
+  .cta-left .cta-eyebrow { color: var(--orange); font-size: 11px; letter-spacing: .3em; margin-bottom: 14px; font-weight: 600; }
+  .cta-left h2 { font-family: "Noto Serif KR", serif; font-size: 24px; line-height: 1.5; font-weight: 600; margin: 0 0 18px; }
+  .cta-left p { font-size: 13px; color: rgba(255,255,255,.72); line-height: 1.8; margin: 0 0 32px; }
+  .cta-quote { background: rgba(255,255,255,.05); border-left: 2px solid var(--gold); padding: 18px 20px; font-family: "Noto Serif KR", serif; font-size: 13px; line-height: 1.7; }
+  .cta-quote span { display: block; color: var(--gold); font-size: 11px; letter-spacing: .15em; margin-top: 8px; }
+  .cta-right { background: #fff; padding: 52px 44px; display: flex; flex-direction: column; }
+  .cta-r-label { font-size: 12px; letter-spacing: .18em; color: var(--orange); font-weight: 600; margin-bottom: 14px; }
+  .cta-r-title { font-family: "Noto Serif KR", serif; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.5; margin: 0 0 14px; letter-spacing: -.01em; }
+  .cta-r-desc { font-size: 14px; color: var(--muted); line-height: 1.85; margin: 0 0 28px; }
+  .cta-steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; padding: 22px; background: var(--bg); border-radius: 10px; }
+  .cta-step { display: flex; align-items: flex-start; gap: 14px; }
+  .cta-step-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .cta-step-text { font-size: 13.5px; color: var(--ink); line-height: 1.6; margin: 0; }
+  .cta-step-text strong { font-weight: 600; }
+  .cta-step-text span { color: #999; font-size: 12px; margin-left: 4px; }
+  .cta-primary-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 18px; background: var(--navy); color: #fff; border: 0; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; letter-spacing: .01em; transition: transform .2s ease, box-shadow .2s ease; }
+  .cta-primary-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,40,68,.28); color: #fff; }
+  .cta-primary-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .cta-divider { display: flex; align-items: center; gap: 16px; margin: 28px 0 22px; }
+  .cta-divider:before, .cta-divider:after { content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.08); }
+  .cta-divider span { font-size: 12px; color: #999; }
+  .cta-alts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cta-alt-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+  .cta-alt-btn:hover { background: var(--bg); border-color: rgba(0,0,0,.18); }
+  .cta-alt-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .cta-alt-btn.kakao { background: #FEE500; border-color: #FEE500; color: #181600; }
+  .cta-alt-btn.kakao:hover { background: #F4DC00; border-color: #F4DC00; }
+  @media (max-width: 860px) { .cta-card { grid-template-columns: 1fr; } .cta-right { padding: 40px 32px; } }
+  @media (max-width: 480px) { .cta-alts { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="무료 상담 신청 — 컨빌디자인"
+  description="교회 인테리어 무료 상담을 신청하세요. 24시간 이내에 박진하 대표가 직접 연락드립니다."
+  currentPage="home"
+>
+  <section class="contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- LEFT INFO -->
+        <div class="contact-info">
+          <div class="c-eyebrow">✦ CONTACT</div>
+          <h1>우리 교회 공간,<br>어디서부터 시작해야 할지<br>모르시겠나요?</h1>
+          <p class="c-lead">10년의 현장 경험과 350개 이상의 사례로<br>첫 진단부터 함께 시작합니다.</p>
+
+          <div class="c-quote">
+            "좋은 공간은 좋은 사역을 만듭니다."
+            <span>— 박진하 대표</span>
+          </div>
+
+          <div class="c-direct">
+            <h3>바로 연락하기</h3>
+            <a href="tel:01072048009" class="c-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.58.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.23.34 2 .57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              010-7204-8009
+            </a>
+            <a href="https://pf.kakao.com/_PYdxin/chat" target="_blank" rel="noopener" class="c-link kakao-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.48 2 10.8c0 2.78 1.86 5.22 4.66 6.6l-1.18 4.32c-.1.36.31.65.62.45l5.16-3.42c.24.02.48.05.74.05 5.52 0 10-3.48 10-7.8C22 6.48 17.52 3 12 3z"/></svg>
+              카카오톡 상담
+            </a>
+            <a href="mailto:connectvillage@convil.net" class="c-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              connectvillage@convil.net
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="contact-form-wrap">
+          <h2>무료 상담 신청서</h2>
+          <p class="form-desc">간단한 정보를 남겨주시면 24시간 이내에 연락드립니다.</p>
+
+          <form
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            class="contact-form"
+          >
+            <div class="form-group">
+              <label for="church">교회 이름 <span class="req">*</span></label>
+              <input type="text" id="church" name="church" required placeholder="예) ○○교회" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">담당자 성함 <span class="req">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="성함" />
+              </div>
+              <div class="form-group">
+                <label for="phone">연락처 <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">이메일</label>
+              <input type="email" id="email" name="email" placeholder="email@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">관심 서비스 <span class="req">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>선택해 주세요</option>
+                <option value="반셀프 인테리어 패키지">반셀프 인테리어 패키지 (설계만)</option>
+                <option value="디자인 + 시공">디자인 + 시공 (한 번에)</option>
+                <option value="교회 브랜딩 패키지">교회 브랜딩 패키지 (로고·주보·현수막)</option>
+                <option value="기타 문의">기타 문의</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">추가 메시지</label>
+              <textarea id="message" name="message" rows="4" placeholder="교회 상황이나 궁금하신 점을 자유롭게 적어주세요."></textarea>
+            </div>
+
+            <!-- Honeypot for spam -->
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <button type="submit" class="submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              무료 상담 신청하기
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-page { padding: 90px 0 110px; }
+  .contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+
+  .c-eyebrow { color: var(--orange); font-size: 11px; letter-spacing: .3em; font-weight: 600; margin-bottom: 18px; }
+  .contact-info h1 { font-family: "Noto Serif KR", serif; font-size: 30px; font-weight: 600; line-height: 1.5; margin: 0 0 20px; }
+  .c-lead { color: var(--muted); font-size: 14px; line-height: 1.85; margin: 0 0 32px; }
+  .c-quote { background: var(--navy); color: #fff; border-left: 3px solid var(--gold); padding: 22px 24px; font-family: "Noto Serif KR", serif; font-size: 14px; line-height: 1.7; margin-bottom: 40px; border-radius: 0 4px 4px 0; }
+  .c-quote span { display: block; color: var(--gold); font-size: 11px; letter-spacing: .15em; margin-top: 10px; }
+
+  .c-direct h3 { font-family: "Noto Serif KR", serif; font-size: 14px; margin: 0 0 16px; color: var(--ink); }
+  .c-link { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; color: var(--ink); margin-bottom: 10px; transition: border-color .2s, background .2s; }
+  .c-link:hover { border-color: var(--navy); background: rgba(20,40,68,.03); }
+  .c-link svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); }
+  .kakao-link { background: #FEE500; border-color: #FEE500; color: #181600; }
+  .kakao-link:hover { background: #F4DC00; border-color: #F4DC00; }
+  .kakao-link svg { color: #181600; }
+
+  .contact-form-wrap { background: #fff; padding: 48px 44px; border-radius: 12px; box-shadow: 0 20px 50px -20px rgba(20,40,68,.15); }
+  .contact-form-wrap h2 { font-family: "Noto Serif KR", serif; font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+  .form-desc { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .req { color: var(--orange); }
+
+  input, select, textarea {
+    width: 100%; padding: 14px 16px;
+    font-family: inherit; font-size: 14px; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy); box-shadow: 0 0 0 3px rgba(20,40,68,.08);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .6; }
+  textarea { resize: vertical; min-height: 100px; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c6357' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+
+  .submit-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 18px;
+    background: var(--navy); color: #fff; border: 0; border-radius: 10px;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,40,68,.28); }
+  .submit-btn svg { width: 18px; height: 18px; }
+
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 50px; } }
+  @media (max-width: 480px) { .contact-form-wrap { padding: 32px 24px; } .form-row { grid-template-columns: 1fr; } }
+</style>

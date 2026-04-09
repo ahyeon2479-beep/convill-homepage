@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaStrip from '../../components/CtaStrip.astro';
+import { portfolioItems } from '../../data/portfolio.js';
+
+const featured = portfolioItems.find(p => p.featured);
+---
+
+<BaseLayout
+  title="포트폴리오 — 컨빌디자인"
+  description="컨빌이 함께한 교회 공간들. 본당, 채플, 청년부, 사무실 등 다양한 교회 인테리어 프로젝트를 확인하세요."
+  currentPage="portfolio"
+>
+  <!-- PAGE HEADER -->
+  <section class="page-head">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep">/</span>
+        Portfolio
+      </div>
+      <div class="page-eyebrow">✦ PORTFOLIO ARCHIVE</div>
+      <h1>컨빌이 함께한 교회 공간들</h1>
+      <p class="lead">한 교회, 한 교회의 이야기를 담았습니다.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECT -->
+  {featured && (
+    <section class="featured-pf">
+      <div class="container-wide">
+        <div class="featured-grid">
+          <div class="featured-img" style={`background-image:url('${featured.heroImage}')`}></div>
+          <div class="featured-info">
+            <div class="pf-num-label">✦ Featured Project · {featured.num}</div>
+            <h2 set:html={featured.title.replace(',', ',<br>')} />
+            <p>{featured.description}</p>
+            <dl class="featured-meta">
+              <div><dt>CHURCH</dt><dd>{featured.church}</dd></div>
+              <div><dt>TYPE</dt><dd>{featured.type}</dd></div>
+              <div><dt>SCALE</dt><dd>{featured.scale}</dd></div>
+              <div><dt>PERIOD</dt><dd>{featured.period}</dd></div>
+            </dl>
+            <a href={`/portfolio/${featured.slug}`} class="featured-cta">프로젝트 자세히 보기 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- SEARCH BAR -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="search-wrap" id="searchWrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="pfSearch" class="search-input" placeholder="프로젝트 제목으로 검색해 보세요 (2글자 이상)" autocomplete="off" />
+        <button type="button" id="pfSearchClear" class="search-clear" aria-label="검색어 지우기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO GRID -->
+  <section class="pf-section">
+    <div class="container-wide">
+      <div class="pf-grid" id="pfGrid">
+        {portfolioItems.map(item => (
+          <a href={`/portfolio/${item.slug}`} class="pf-item reveal" data-title={item.title}>
+            <div class="ph" style={`background-image:url('${item.image}')`}></div>
+            <div class="pf-overlay">
+              <h3>{item.title}</h3>
+              <span class="pf-sub">{item.church} · {item.scale}</span>
+            </div>
+          </a>
+        ))}
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <span class="em">No results</span>
+          검색하신 키워드와 일치하는 프로젝트가 없습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip />
+</BaseLayout>
+
+<style>
+  .featured-pf { padding: 90px 0 80px; }
+  .featured-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: center; }
+  .featured-img {
+    aspect-ratio: 4/3; background: #1a1a1a center/cover no-repeat;
+    box-shadow: 0 30px 70px -25px rgba(20,40,68,.5); position: relative; overflow: hidden;
+  }
+  .featured-img:before { content: "FEATURED PROJECT"; position: absolute; left: 24px; top: 24px; background: var(--orange); color: #fff; font-size: 10px; letter-spacing: .2em; font-weight: 600; padding: 7px 14px; border-radius: 2px; z-index: 2; }
+  .featured-info .pf-num-label { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; color: var(--orange); letter-spacing: .05em; margin-bottom: 14px; }
+  .featured-info h2 { font-family: "Noto Serif KR", serif; font-size: 34px; font-weight: 600; line-height: 1.4; margin: 0 0 24px; letter-spacing: -.01em; }
+  .featured-info p { color: var(--muted); font-size: 14px; line-height: 1.9; margin: 0 0 28px; }
+  .featured-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+  .featured-meta dt { font-size: 10px; letter-spacing: .18em; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  .featured-meta dd { margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; font-family: "Noto Serif KR", serif; }
+  .featured-cta { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--navy); padding-bottom: 6px; letter-spacing: .05em; transition: color .2s, border-color .2s; }
+  .featured-cta:hover { color: var(--orange); border-color: var(--orange); }
+  @media (max-width: 900px) { .featured-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .filter-bar { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; position: sticky; top: 72px; z-index: 40; backdrop-filter: blur(8px); }
+  .search-wrap { position: relative; max-width: 520px; margin: 0 auto; }
+  .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
+  .search-input { width: 100%; padding: 15px 50px 15px 50px; font-family: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  .search-input::placeholder { color: var(--muted); opacity: .75; }
+  .search-input:focus { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(20,40,68,.06); }
+  .search-clear { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; transition: background .2s ease, color .2s ease; }
+  .search-clear svg { width: 14px; height: 14px; }
+  .search-clear:hover { background: var(--bg); color: var(--ink); }
+
+  .pf-section { padding: 80px 0 100px; }
+  .pf-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .pf-item { position: relative; border-radius: 4px; overflow: hidden; box-shadow: 0 18px 40px -30px rgba(20,40,68,.35); display: block; transition: transform .35s ease, box-shadow .35s ease; background: #1a1a1a; aspect-ratio: 3/2; }
+  .pf-item:hover { transform: translateY(-6px); box-shadow: 0 30px 55px -25px rgba(20,40,68,.5); }
+  .pf-item .ph { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .8s ease; }
+  .pf-item:hover .ph { transform: scale(1.06); }
+  .pf-item:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 50%,rgba(0,0,0,.85) 100%); pointer-events: none; z-index: 1; }
+  .pf-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 24px 22px 22px; }
+  .pf-overlay h3 { font-family: "Noto Serif KR", serif; font-size: 17px; font-weight: 600; color: #fff; margin: 0 0 6px; line-height: 1.45; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  .pf-overlay .pf-sub { font-size: 11px; color: rgba(255,255,255,.78); letter-spacing: .04em; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--muted); font-size: 14px; }
+  .empty-state .em { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 32px; color: var(--orange); display: block; margin-bottom: 10px; }
+  @media (max-width: 980px) { .pf-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 640px) { .pf-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const searchInput = document.getElementById('pfSearch');
+  const searchClear = document.getElementById('pfSearchClear');
+  const searchWrap = document.getElementById('searchWrap');
+
+  function applySearch(q) {
+    const items = document.querySelectorAll('#pfGrid .pf-item');
+    const empty = document.getElementById('emptyState');
+    const query = q.trim().toLowerCase();
+    if (query.length < 2) {
+      items.forEach(item => (item as HTMLElement).style.display = '');
+      if (empty) empty.style.display = 'none';
+      return;
+    }
+    let visibleCount = 0;
+    items.forEach(item => {
+      const title = (item as HTMLElement).dataset.title?.toLowerCase() || '';
+      if (title.includes(query)) { (item as HTMLElement).style.display = ''; visibleCount++; }
+      else { (item as HTMLElement).style.display = 'none'; }
+    });
+    if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  searchInput?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value;
+    searchWrap?.classList.toggle('has-value', val.length > 0);
+    if (val.length > 0) {
+      (searchClear as HTMLElement).style.display = 'flex';
+    } else {
+      (searchClear as HTMLElement).style.display = 'none';
+    }
+    applySearch(val);
+  });
+
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) (searchInput as HTMLInputElement).value = '';
+    (searchClear as HTMLElement).style.display = 'none';
+    applySearch('');
+  });
+</script>

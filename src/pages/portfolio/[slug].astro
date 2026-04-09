@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaStrip from '../../components/CtaStrip.astro';
+import { portfolioItems } from '../../data/portfolio.js';
+
+export function getStaticPaths() {
+  return portfolioItems.map(item => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const related = portfolioItems.filter(p => p.slug !== item.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${item.title} — 컨빌디자인 포트폴리오`}
+  description={item.description}
+  currentPage="portfolio"
+>
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep">/</span>
+        <a href="/portfolio">Portfolio</a>
+        <span class="sep">/</span>
+        <span style="color:var(--ink)">{item.title.split(',')[0]}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="detail-hero">
+    <div class="hero-img" style={`background-image:url('${item.heroImage}')`}>
+      <div class="hero-overlay">
+        <div class="hero-eyebrow">✦ Project N°{item.num} / {item.tag.split('·')[0].trim()}</div>
+        <h1 set:html={item.title.replace(',', ',<br>')} />
+        <div class="hero-meta">
+          <span>{item.church}</span><span>· {item.scale}</span><span>· {item.period.split(' ')[0]}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO BAR -->
+  <section class="info-bar">
+    <div class="container">
+      <dl class="info-grid">
+        <div class="info-cell"><dt>CHURCH</dt><dd>{item.church}</dd></div>
+        <div class="info-cell"><dt>LOCATION</dt><dd>{item.location}</dd></div>
+        <div class="info-cell"><dt>TYPE</dt><dd>{item.type}</dd></div>
+        <div class="info-cell"><dt>SCALE</dt><dd>{item.scale}</dd></div>
+        <div class="info-cell"><dt>PERIOD</dt><dd>{item.period}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  {item.longDescription && (
+    <section class="intro">
+      <div class="container-narrow">
+        <div class="intro-eye">✦ PROJECT NOTE</div>
+        <p>{item.longDescription}</p>
+      </div>
+    </section>
+  )}
+
+  <!-- GALLERY -->
+  {item.gallery && item.gallery.length > 0 && (
+    <section class="gallery">
+      <div class="container">
+        {item.gallery.map((img, i) => {
+          const nextImg = item.gallery[i + 1];
+          if (img.pair && i % 2 === 0) return null; // skip, handled by previous
+          if (img.pair) return null; // pairs are rendered in the block below
+
+          // Check if this and next are a pair
+          if (nextImg && nextImg.pair) {
+            return (
+              <div class="g-pair">
+                <figure class="g-item reveal">
+                  <div class={`g-img ${img.before ? 'before-img' : ''}`} style={`background-image:url('${img.url}')`}>
+                    {img.before && <span class="before-label">BEFORE · 2024.02</span>}
+                  </div>
+                  {img.caption && <figcaption>{img.caption}</figcaption>}
+                </figure>
+                <figure class="g-item reveal">
+                  <div class="g-img" style={`background-image:url('${nextImg.url}')`}></div>
+                  {nextImg.caption && <figcaption>{nextImg.caption}</figcaption>}
+                </figure>
+              </div>
+            );
+          }
+
+          return (
+            <figure class="g-item full reveal">
+              <div class={`g-img ${img.before ? 'before-img' : ''}`} style={`background-image:url('${img.url}')`}>
+                {img.before && <span class="before-label">BEFORE · 2024.02</span>}
+              </div>
+              {img.caption && <figcaption>{img.caption}</figcaption>}
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- TESTIMONIAL -->
+  {item.testimonial && (
+    <section class="testimony">
+      <div class="testimony-inner">
+        <div class="test-eye">✦ PASTOR'S WORDS</div>
+        <blockquote>{item.testimonial.quote}</blockquote>
+        <div class="test-author">
+          <div class="test-photo" style={`background-image:url('${item.testimonial.photo}')`}></div>
+          <div class="test-info">
+            <div class="test-name">{item.testimonial.author}</div>
+            <div class="test-role">{item.testimonial.role}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- RELATED -->
+  <section class="related">
+    <div class="container">
+      <div class="related-head">
+        <span class="eye">✦ RELATED PROJECTS</span>
+        <h2>이 프로젝트와 함께 보면 좋은 작업들</h2>
+      </div>
+      <div class="rel-grid">
+        {related.map(r => (
+          <a href={`/portfolio/${r.slug}`} class="rel-card">
+            <div class="ph" style={`background-image:url('${r.image}')`}></div>
+            <div class="rel-overlay">
+              <h3>{r.title}</h3>
+              <span>{r.church} · {r.scale}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip />
+</BaseLayout>
+
+<style>
+  .breadcrumb-bar { padding: 32px 0 18px; }
+
+  .detail-hero { position: relative; padding: 0 32px 60px; }
+  .hero-img { position: relative; aspect-ratio: 16/9; max-width: 1280px; margin: 0 auto; background: #1a1a1a center/cover no-repeat; overflow: hidden; box-shadow: 0 30px 70px -25px rgba(20,40,68,.45); }
+  .hero-img:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 50%,rgba(0,0,0,.7) 100%); }
+  .hero-overlay { position: absolute; left: 48px; right: 48px; bottom: 48px; z-index: 2; color: #fff; }
+  .hero-eyebrow { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 13px; color: var(--gold); letter-spacing: .1em; margin-bottom: 14px; }
+  .hero-overlay h1 { font-family: "Noto Serif KR", serif; font-size: clamp(30px,4.5vw,52px); font-weight: 600; line-height: 1.3; margin: 0 0 14px; text-shadow: 0 2px 30px rgba(0,0,0,.5); letter-spacing: -.01em; }
+  .hero-meta { color: rgba(255,255,255,.85); font-size: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .hero-meta span { margin-right: 18px; }
+  @media (max-width: 780px) { .hero-overlay { left: 24px; right: 24px; bottom: 24px; } }
+
+  .info-bar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; background: var(--bg-2); }
+  .info-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 30px; text-align: center; }
+  .info-cell:not(:last-child) { border-right: 1px solid var(--line); }
+  .info-cell dt { font-size: 10px; letter-spacing: .2em; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+  .info-cell dd { margin: 0; font-family: "Noto Serif KR", serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 780px) { .info-grid { grid-template-columns: repeat(2,1fr); gap: 24px; } .info-cell { border-right: 0 !important; padding: 8px 0; } }
+
+  .intro { padding: 90px 0 60px; text-align: center; }
+  .intro-eye { font-size: 11px; letter-spacing: .3em; color: var(--orange); font-weight: 600; margin-bottom: 18px; }
+  .intro p { font-family: "Noto Serif KR", serif; font-size: 19px; line-height: 1.85; color: var(--ink-2); margin: 0; font-weight: 500; letter-spacing: -.005em; }
+  @media (max-width: 780px) { .intro p { font-size: 16px; } }
+
+  .gallery { padding: 30px 0 110px; }
+  .g-item { margin: 0 0 60px; }
+  .g-item .g-img { width: 100%; aspect-ratio: 16/10; background: #1a1a1a center/cover no-repeat; box-shadow: 0 22px 48px -28px rgba(20,40,68,.45); position: relative; }
+  .g-item figcaption { margin-top: 18px; text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  .g-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 60px; }
+  .g-pair .g-item { margin: 0; }
+  .g-pair .g-img { aspect-ratio: 4/3; }
+  .before-img { filter: grayscale(.3) brightness(.75); }
+  .before-label { position: absolute; left: 20px; top: 20px; background: rgba(0,0,0,.65); color: var(--gold); font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 12px; letter-spacing: .12em; padding: 7px 14px; border: 1px solid rgba(210,161,74,.35); }
+  @media (max-width: 780px) { .g-pair { grid-template-columns: 1fr; gap: 0; } .g-pair .g-item { margin-bottom: 60px; } }
+
+  .testimony { background: var(--navy); color: #fff; padding: 110px 0; }
+  .testimony-inner { max-width: 880px; margin: 0 auto; padding: 0 32px; text-align: center; }
+  .test-eye { font-size: 11px; letter-spacing: .3em; color: var(--orange); font-weight: 600; margin-bottom: 24px; }
+  .testimony blockquote { font-family: "Noto Serif KR", serif; font-size: clamp(20px,2.5vw,28px); font-weight: 500; line-height: 1.65; margin: 0 0 36px; color: #fff; }
+  .testimony blockquote:before { content: "\201C"; display: block; font-family: "Cormorant Garamond", serif; font-size: 80px; color: var(--gold); line-height: .5; margin-bottom: 24px; }
+  .test-author { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .test-photo { width: 54px; height: 54px; border-radius: 50%; background: #333 center/cover no-repeat; border: 1px solid rgba(255,255,255,.15); }
+  .test-info { text-align: left; }
+  .test-name { font-family: "Noto Serif KR", serif; font-size: 14px; font-weight: 600; color: #fff; }
+  .test-role { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 2px; font-family: "Cormorant Garamond", serif; font-style: italic; }
+
+  .related { padding: 110px 0 90px; }
+  .related-head { text-align: center; margin-bottom: 60px; }
+  .related-head .eye { font-size: 11px; letter-spacing: .3em; color: var(--orange); font-weight: 600; margin-bottom: 14px; display: block; }
+  .related-head h2 { font-family: "Noto Serif KR", serif; font-size: 30px; font-weight: 600; margin: 0; line-height: 1.4; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .rel-card { position: relative; aspect-ratio: 3/2; background: #1a1a1a; border-radius: 4px; overflow: hidden; display: block; box-shadow: 0 18px 40px -30px rgba(20,40,68,.35); transition: transform .35s ease, box-shadow .35s ease; }
+  .rel-card:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -25px rgba(20,40,68,.5); }
+  .rel-card .ph { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .8s ease; }
+  .rel-card:hover .ph { transform: scale(1.06); }
+  .rel-card:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 100%); }
+  .rel-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 22px 22px 20px; }
+  .rel-overlay h3 { font-family: "Noto Serif KR", serif; font-size: 16px; font-weight: 600; color: #fff; margin: 0 0 6px; line-height: 1.45; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  .rel-overlay span { font-size: 11px; color: rgba(255,255,255,.75); text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  @media (max-width: 860px) { .rel-grid { grid-template-columns: 1fr; } }
+</style>

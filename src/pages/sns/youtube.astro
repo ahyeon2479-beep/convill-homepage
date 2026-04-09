@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaStrip from '../../components/CtaStrip.astro';
+import { youtubeVideos } from '../../data/youtube.js';
+---
+
+<BaseLayout
+  title="YouTube — 컨빌디자인 SNS"
+  description="컨빌디자인 유튜브 채널. 교회 인테리어 비포&애프터, 디자인 팁, 목사님 인터뷰 영상을 확인하세요."
+  currentPage="sns"
+>
+  <section class="sns-title">
+    <div class="container">
+      <h1>SNS</h1>
+      <hr class="sns-divider" />
+    </div>
+  </section>
+
+  <section class="cat-head">
+    <div class="container cat-row">
+      <div class="cat-left">
+        <h2 class="cat-name">Youtube</h2>
+        <a href="https://www.youtube.com/@convil.interior" target="_blank" rel="noopener" class="cat-pill">
+          유튜브 채널
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <nav class="cat-tabs">
+        <a href="/sns/magazine">MAGAZINE</a>
+        <span class="sep"></span>
+        <span class="sns-active">YOUTUBE</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="yt-section">
+    <div class="container">
+      <div class="yt-grid" id="ytGrid">
+        {youtubeVideos.map(v => (
+          <article class="yt-card" data-yt-item>
+            <div class="yt-thumb">
+              <div class="ph" style={`background-image:url('${v.thumb}')`}></div>
+              <div class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+              <span class="yt-duration">{v.duration}</span>
+            </div>
+            <div class="yt-info">
+              <h3 set:html={v.title.replace('\n', '<br>')} />
+              <div class="meta">조회수 {v.views}회 · {v.date}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="pagination" id="ytPagination"></div>
+    </div>
+  </section>
+
+  <CtaStrip />
+</BaseLayout>
+
+<style>
+  .sns-title { padding: 90px 0 0; }
+  .sns-title h1 { font-family: "Noto Serif KR", serif; font-size: clamp(72px,11vw,140px); font-weight: 600; line-height: .95; margin: 0; letter-spacing: -.02em; color: var(--ink); }
+  .sns-divider { border: 0; height: 1px; background: var(--line); margin: 60px 0 0; }
+
+  .cat-head { padding: 50px 0 60px; }
+  .cat-row { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .cat-left { display: flex; align-items: center; gap: 24px; }
+  .cat-name { font-family: "Noto Serif KR", serif; font-size: clamp(40px,5.5vw,64px); font-weight: 600; letter-spacing: -.02em; margin: 0; line-height: 1; }
+  .cat-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 14px 28px; border-radius: 999px; font-size: 14px; font-weight: 500; transition: background .2s ease, transform .2s ease; }
+  .cat-pill:hover { background: var(--navy); transform: translateX(2px); }
+  .cat-pill svg { width: 14px; height: 14px; }
+  .cat-tabs { display: flex; align-items: center; gap: 0; font-family: "Noto Serif KR", serif; font-size: 18px; }
+  .cat-tabs a { color: var(--muted); padding: 8px 22px; transition: color .2s ease; font-weight: 400; }
+  .cat-tabs a:hover { color: var(--ink); }
+  .cat-tabs .sns-active { color: var(--ink); font-weight: 700; padding: 8px 22px; }
+  .cat-tabs .sep { width: 1px; height: 14px; background: var(--line); display: inline-block; }
+  @media (max-width: 860px) { .cat-row { flex-direction: column; align-items: flex-start; gap: 30px; } .cat-tabs { font-size: 15px; } .cat-tabs a, .cat-tabs .sns-active { padding: 6px 14px; } }
+
+  .yt-section { padding: 0 0 110px; }
+  .yt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; }
+  .yt-card { cursor: pointer; }
+  .yt-thumb { position: relative; aspect-ratio: 16/9; background: #1a1a1a; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(20,40,68,.4); }
+  .yt-thumb .ph { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s ease; }
+  .yt-card:hover .yt-thumb .ph { transform: scale(1.04); }
+  .yt-thumb:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.55) 100%); z-index: 1; }
+  .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; z-index: 2; transition: transform .25s ease; }
+  .yt-card:hover .yt-play { transform: translate(-50%,-50%) scale(1.1); }
+  .yt-play svg { width: 22px; height: 22px; color: var(--yt); margin-left: 3px; }
+  .yt-duration { position: absolute; right: 14px; bottom: 14px; z-index: 2; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; padding: 4px 9px; border-radius: 3px; font-weight: 600; }
+  .yt-info { padding: 18px 0 0; }
+  .yt-info h3 { font-family: "Noto Serif KR", serif; font-size: 16px; font-weight: 600; margin: 0 0 6px; line-height: 1.55; color: var(--ink); }
+  .yt-info .meta { font-size: 12px; color: var(--muted); font-family: "Cormorant Garamond", serif; font-style: italic; }
+  @media (max-width: 980px) { .yt-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .yt-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  function initPagination(itemAttr: string, gridId: string, pgId: string, perPage: number) {
+    const grid = document.getElementById(gridId);
+    const pgEl = document.getElementById(pgId);
+    if (!grid || !pgEl) return;
+
+    const allItems = Array.from(grid.querySelectorAll(`[${itemAttr}]`)) as HTMLElement[];
+    const totalPages = Math.ceil(allItems.length / perPage);
+    let currentPage = 1;
+
+    function renderPage(page: number) {
+      currentPage = page;
+      allItems.forEach((item, i) => {
+        const start = (page - 1) * perPage;
+        const end = start + perPage;
+        item.style.display = (i >= start && i < end) ? '' : 'none';
+        if (i >= start && i < end) {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(16px)';
+          item.style.transition = 'opacity .45s ease, transform .45s ease';
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'none';
+          }));
+        }
+      });
+      renderPagination();
+    }
+
+    function renderPagination() {
+      pgEl!.innerHTML = '';
+      // Prev
+      const prev = mkBtn('');
+      prev.classList.add('pg-arrow');
+      if (currentPage === 1) prev.classList.add('pg-disabled');
+      prev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+      prev.onclick = () => { if (currentPage > 1) renderPage(currentPage - 1); };
+      pgEl!.appendChild(prev);
+
+      // Pages
+      const pages = smartPages(currentPage, totalPages);
+      pages.forEach(p => {
+        if (p === '…') {
+          const d = document.createElement('div');
+          d.className = 'pg-dots'; d.textContent = '…';
+          pgEl!.appendChild(d);
+        } else {
+          const btn = mkBtn(String(p));
+          if (p === currentPage) btn.classList.add('pg-active');
+          btn.onclick = () => renderPage(p as number);
+          pgEl!.appendChild(btn);
+        }
+      });
+
+      // Next
+      const next = mkBtn('');
+      next.classList.add('pg-arrow');
+      if (currentPage === totalPages) next.classList.add('pg-disabled');
+      next.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+      next.onclick = () => { if (currentPage < totalPages) renderPage(currentPage + 1); };
+      pgEl!.appendChild(next);
+    }
+
+    function mkBtn(label: string) {
+      const btn = document.createElement('button');
+      btn.className = 'pg-btn';
+      if (label) btn.textContent = label;
+      return btn;
+    }
+
+    function smartPages(cur: number, total: number): (number | string)[] {
+      if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+      const p: (number|string)[] = [1];
+      if (cur > 3) p.push('…');
+      for (let i = Math.max(2, cur - 1); i <= Math.min(total - 1, cur + 1); i++) p.push(i);
+      if (cur < total - 2) p.push('…');
+      p.push(total);
+      return p;
+    }
+
+    renderPage(1);
+  }
+
+  initPagination('data-yt-item', 'ytGrid', 'ytPagination', 6);
+</script>

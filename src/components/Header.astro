@@ -1,0 +1,138 @@
+---
+const { currentPage = 'home' } = Astro.props;
+const navItems = [
+  { label: '소개', href: '/#about', page: 'home' },
+  { label: '포트폴리오', href: '/portfolio', page: 'portfolio' },
+  { label: '서비스', href: '/#paths', page: 'home' },
+  { label: '프로세스', href: '/#process', page: 'home' },
+  { label: 'SNS', href: '/sns/youtube', page: 'sns' },
+  { label: 'FAQ', href: '/#faq', page: 'home' },
+];
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand">
+      컨빌디자인
+      <small>CHURCH INTERIOR STUDIO</small>
+    </a>
+    <ul class="nav-desktop">
+      {navItems.map(item => (
+        <li>
+          <a href={item.href} class:list={[{ 'nav-active': currentPage === item.page && item.page !== 'home' }]}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="/contact" class="cta-nav">무료 상담 신청</a>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="mobileClose" aria-label="메뉴 닫기">&times;</button>
+  {navItems.map(item => (
+    <a href={item.href}>{item.label}</a>
+  ))}
+  <a href="/#cta" class="mobile-cta">무료 상담 신청</a>
+</div>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(241,234,220,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; height: 72px;
+  }
+  .brand {
+    font-family: "Noto Serif KR", serif; font-weight: 600;
+    letter-spacing: .06em; font-size: 15px;
+  }
+  .brand small {
+    display: block; font-size: 10px; letter-spacing: .3em;
+    color: var(--muted); font-weight: 400; margin-top: 2px;
+  }
+  .nav-desktop {
+    display: flex; gap: 38px; list-style: none; margin: 0; padding: 0;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .nav-desktop a { transition: color .2s; }
+  .nav-desktop a:hover { color: var(--gold-2); }
+  .nav-desktop .nav-active { color: var(--orange); font-weight: 600; }
+  .cta-nav {
+    background: var(--navy); color: #fff;
+    padding: 11px 22px; border-radius: 2px; font-size: 13px;
+    letter-spacing: .05em; transition: background .2s;
+  }
+  .cta-nav:hover { background: var(--navy-2); }
+  .nav-mobile-toggle {
+    display: none; background: none; border: none;
+    cursor: pointer; padding: 8px; color: var(--ink);
+  }
+  .nav-mobile-toggle svg { width: 22px; height: 22px; }
+  @media (max-width: 860px) {
+    .nav-desktop { display: none; }
+    .cta-nav { display: none; }
+    .nav-mobile-toggle { display: block; }
+  }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(241,234,220,.98);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: "Noto Serif KR", serif; font-size: 28px;
+    font-weight: 600; color: var(--ink);
+  }
+  .mobile-menu a:hover { color: var(--orange); }
+  .mobile-menu .mobile-cta {
+    background: var(--navy); color: #fff;
+    padding: 14px 28px; border-radius: 4px; font-size: 18px;
+  }
+  .close-btn {
+    position: absolute; top: 28px; right: 28px;
+    background: none; border: none; cursor: pointer;
+    font-size: 28px; color: var(--ink);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const menu = document.getElementById('mobileMenu');
+  const close = document.getElementById('mobileClose');
+
+  toggle?.addEventListener('click', () => {
+    menu?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMenu() {
+    menu?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  close?.addEventListener('click', closeMenu);
+
+  // Close on link click
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+</script>

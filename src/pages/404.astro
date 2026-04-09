@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="페이지를 찾을 수 없습니다 — 컨빌디자인" currentPage="home">
+  <section class="not-found">
+    <div class="container">
+      <span class="nf-num">404</span>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>요청하신 페이지가 존재하지 않거나 이동되었습니다.</p>
+      <div class="nf-links">
+        <a href="/" class="btn btn-gold">홈으로 돌아가기</a>
+        <a href="/portfolio" class="btn btn-outline">포트폴리오 보기</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 140px 0 160px;
+    text-align: center;
+  }
+  .nf-num {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(80px, 15vw, 180px);
+    color: var(--line);
+    line-height: 1;
+    display: block;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: "Noto Serif KR", serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 40px;
+  }
+  .nf-links {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

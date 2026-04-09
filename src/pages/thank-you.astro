@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="상담 신청 완료 — 컨빌디자인" currentPage="home">
+  <section class="thank-you">
+    <div class="container">
+      <div class="ty-icon">✓</div>
+      <h1>상담 신청이 완료되었습니다</h1>
+      <p class="ty-lead">24시간 이내에 박진하 대표가 직접 연락드리겠습니다.<br>남겨주신 연락처로 전화 또는 문자를 드릴 예정입니다.</p>
+      <div class="ty-box">
+        <h3>그동안 이런 콘텐츠를 둘러보세요</h3>
+        <div class="ty-links">
+          <a href="/portfolio">포트폴리오 보기 →</a>
+          <a href="/sns/youtube">유튜브 영상 보기 →</a>
+        </div>
+      </div>
+      <a href="/" class="btn btn-outline" style="margin-top:40px;">홈으로 돌아가기</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thank-you { padding: 120px 0 140px; text-align: center; }
+  .ty-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(15,110,86,.1); color: #0F6E56;
+    font-size: 36px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 30px;
+  }
+  h1 { font-family: "Noto Serif KR", serif; font-size: 32px; font-weight: 600; margin: 0 0 18px; }
+  .ty-lead { color: var(--muted); font-size: 15px; line-height: 1.85; margin: 0 0 40px; }
+  .ty-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 32px; max-width: 480px; margin: 0 auto;
+  }
+  .ty-box h3 { font-family: "Noto Serif KR", serif; font-size: 16px; margin: 0 0 18px; }
+  .ty-links { display: flex; flex-direction: column; gap: 12px; }
+  .ty-links a {
+    padding: 14px 20px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    transition: background .2s, border-color .2s;
+  }
+  .ty-links a:hover { background: var(--bg); border-color: var(--navy); }
+</style>
